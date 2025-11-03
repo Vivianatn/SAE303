@@ -1,0 +1,16 @@
+// scss/style.scss - Styles communs + pages du site
+
+// === Import des fichiers du dossier "cas" ===
+@import "cas/variables";
+@import "cas/main";      // Styles de la page d'accueil
+@import "cas/_header";
+@import "cas/_footer";
+
+// === Import des pages ===
+@import "destinations";
+@import "apropos";
+@import "comparateur";
+@import "contact";
+@import "event";
+@import "data";
+@import "source";

@@ -1,0 +1,155 @@
+// _main.scss
+
+body {
+    font-family: $font-primary; 
+    font-size: $spacing-unit; 
+    background: linear-gradient(135deg, $background-color 0%, $surface-color 100%);
+    color: $text-color; 
+    line-height: 1.6; 
+    margin: 0; 
+    padding: 0;
+    min-height: 100vh;
+}
+
+// Thème sombre appliqué via .theme-dark sur le body
+body.theme-dark {
+    background: linear-gradient(135deg, $dark-background-color 0%, $dark-surface-color 100%);
+    color: $dark-text-color;
+}
+
+section {
+    padding: 2rem 1.5rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    background-color: transparent; 
+    margin-bottom: 3rem; 
+    box-shadow: none;
+
+    &#groupe {
+        margin-top: -3rem; 
+        padding-top: 6rem;
+    }
+
+    h2 {
+        font-family: $font-secondary; 
+        font-size: 2.2rem; 
+        color: $primary-purple;
+        margin-bottom: 1.5rem; 
+        border-bottom: 3px solid $secondary-pink; 
+        padding-bottom: 0.5rem; 
+        display: inline-block;
+        text-shadow: 0 2px 4px rgba(123, 43, 224, 0.1);
+    }
+    
+    // ➡️ AMÉLIORATION: Mise en forme du bloc DEFI/PROBLÉMATIQUE
+    &#defi {
+        padding: 3rem 2rem;
+        border-radius: $radius * 2;
+        border: 2px solid $light-purple;
+        box-shadow: $shadow;
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            strong {
+                color: $primary-purple;
+                display: block; 
+                margin-top: 1rem;
+                font-weight: 700;
+            }
+        }
+    }
+
+    // Styles des listes normales
+    ul {
+        list-style-type: disc; 
+        margin-left: 0; 
+        padding-left: 1.5rem;
+        
+        &#groupe { 
+             list-style-type: none;
+             font-size: 1.1rem;
+             padding-left: 0;
+             li { margin-bottom: 0.5rem; }
+        }
+    }
+    
+    // Style de "cartes" pour les listes importantes (Ressources, Idées, Pages)
+    &#ressources ul, &#idees ul, &#pages ul {
+        list-style: none; 
+        padding: 0; 
+        margin: 0; 
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+        gap: 1.5rem;
+
+        li {
+            padding: 1.5rem; 
+            border-radius: $radius * 2;
+            border-left: 5px solid $secondary-pink; 
+            transition: all 0.3s ease; 
+            font-weight: 600;
+            box-shadow: $shadow;
+
+            &:hover {
+                transform: translateY(-5px) scale(1.02); 
+                box-shadow: 0 8px 25px rgba(123, 43, 224, 0.15);
+                border-left-color: $primary-purple;
+            }
+        }
+    }
+
+    // Styles pour tous les liens dans les sections
+    a {
+        color: $primary-purple; 
+        text-decoration: none; 
+        font-weight: 600;
+        transition: all 0.2s ease;
+        
+        &:hover { 
+            color: $secondary-pink; 
+            text-shadow: 0 0 8px rgba(230, 37, 196, 0.3);
+        }
+    }
+}
+
+// Fond global pour toutes les pages
+main {
+    min-height: calc(100vh - 200px);
+    background: transparent;
+}
+
+// Variantes sombres des sections et cartes
+body.theme-dark {
+    section {
+        h2 { 
+            color: $dark-primary-purple; 
+            border-bottom-color: $dark-secondary-pink; 
+            text-shadow: 0 2px 4px rgba(168, 85, 247, 0.2);
+        }
+        a { 
+            color: $dark-primary-purple; 
+            &:hover { 
+                color: $dark-secondary-pink; 
+                text-shadow: 0 0 12px rgba(244, 114, 182, 0.4);
+            } 
+        }
+
+        &#defi {
+            border-color: $dark-primary-purple;
+            p strong { color: $dark-primary-purple; }
+        }
+
+        &#ressources ul, &#idees ul, &#pages ul {
+            li {
+                border-left-color: $dark-secondary-pink;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+                
+                &:hover {
+                    border-left-color: $dark-primary-purple;
+                    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
+                }
+            }
+        }
+    }
+}

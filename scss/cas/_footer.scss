@@ -1,0 +1,126 @@
+// _footer.scss
+
+footer {
+    background: linear-gradient(135deg, $primary-purple 0%, darken($primary-purple, 15%) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    font-family: $font-primary;
+    margin-top: 3rem; 
+    font-size: 0.9rem;
+    box-shadow: 0 -4px 20px rgba(123, 43, 224, 0.2);
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .source-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.2);
+                border-color: rgba(255, 255, 255, 0.4);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+
+            span:first-child {
+                font-size: 1.1rem;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, $secondary-pink 0%, $soft-pink 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 8px rgba(230, 37, 196, 0.3);
+                transition: all 0.3s ease;
+            }
+
+            &:hover span:first-child {
+                transform: scale(1.1);
+                box-shadow: 0 4px 12px rgba(230, 37, 196, 0.4);
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer-content {
+            flex-direction: column;
+            text-align: center;
+            gap: 1.5rem;
+
+            .source-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+    }
+}
+
+// Variante sombre du footer
+body.theme-dark {
+    footer {
+        background: linear-gradient(135deg, darken($primary-purple, 30%) 0%, darken($primary-purple, 40%) 100%);
+        color: $dark-text-color;
+        border-top: 2px solid rgba(123, 43, 224, 0.3);
+        box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.6);
+
+        .footer-content {
+            p {
+                color: $dark-light-text-color;
+            }
+
+            .source-btn {
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.15);
+                color: $dark-text-color;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.18);
+                    border-color: rgba(255, 255, 255, 0.35);
+                    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+                    transform: translateY(-3px);
+                }
+
+                span:first-child {
+                    background: linear-gradient(135deg, $secondary-pink 0%, $lavender 100%);
+                    box-shadow: 0 3px 12px rgba(230, 37, 196, 0.4);
+                }
+
+                &:hover span:first-child {
+                    background: linear-gradient(135deg, $soft-pink 0%, $secondary-pink 100%);
+                    box-shadow: 0 5px 15px rgba(230, 37, 196, 0.5);
+                    transform: scale(1.15) rotate(5deg);
+                }
+            }
+        }
+    }
+}

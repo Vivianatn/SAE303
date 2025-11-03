@@ -1,0 +1,241 @@
+#carte-france {
+    margin-bottom: 3rem;
+
+    h2 {
+        color: $primary-purple;
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+    }
+
+    p {
+        color: $text-color;
+        margin-bottom: 2rem;
+        font-size: 1rem;
+    }
+}
+
+// Conteneur carte et graphique
+.map-chart-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+
+    // Quand le panneau de droite est masqué, on garde l'espace
+    .chart-container {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateX(20px);
+        transition: all 0.3s ease;
+    }
+
+    // Quand le panneau de droite est visible
+    &.chart-visible {
+        .chart-container {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        
+        .chart-container {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+.map-container {
+    position: relative;
+    
+    #map {
+        width: 100%;
+        height: 500px;
+        border-radius: $radius * 2;
+        box-shadow: $shadow;
+        overflow: hidden;
+        border: 2px solid $light-purple;
+        background: transparent;
+    }
+}
+
+.chart-container {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(132, 120, 227, 0.05) 100%);
+    border-radius: $radius * 2;
+    padding: 1.5rem;
+    border: 2px solid rgba(123, 43, 224, 0.2);
+    box-shadow: $shadow;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(123, 43, 224, 0.15);
+    }
+
+    h3 {
+        color: $primary-purple;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    #chart {
+        width: 100%;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        padding: 1rem;
+    }
+}
+
+// Bouton de dézoom
+.reset-zoom-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, $secondary-pink 0%, $soft-pink 100%);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(230, 37, 196, 0.3);
+    z-index: 100;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(230, 37, 196, 0.4);
+        background: linear-gradient(135deg, $soft-pink 0%, $lavender 100%);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.map-tooltip {
+    font-family: $font-primary;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#destination-info {
+    font-family: $font-primary;
+    box-shadow: 0 8px 32px rgba(123, 43, 224, 0.3);
+    backdrop-filter: blur(10px);
+
+    h3 {
+        font-family: $font-secondary;
+        font-size: 1.3rem;
+    }
+
+    button {
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba(255,255,255,0.3) !important;
+            transform: translateY(-1px);
+        }
+    }
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.destination-card {
+    padding: 1.5rem;
+    border-radius: $radius * 2;
+    border-left: 5px solid $secondary-pink;
+    transition: all 0.3s ease;
+    box-shadow: $shadow;
+
+    &:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(123, 43, 224, 0.15);
+        border-left-color: $primary-purple;
+    }
+
+    h3 {
+        color: $primary-purple;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .price {
+        display: inline-block;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+}
+
+// Mode sombre
+body.theme-dark {
+    #carte-france {
+        h2 { color: $dark-primary-purple; }
+        p { color: $dark-text-color; }
+    }
+
+    .map-container {
+        #map {
+            border-color: $dark-primary-purple;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+    .chart-container {
+        background: linear-gradient(135deg, rgba(26, 13, 46, 0.9) 0%, rgba(123, 43, 224, 0.05) 100%);
+        border-color: rgba(168, 85, 247, 0.3);
+
+        h3 { color: $dark-primary-purple; }
+
+        #chart {
+            background: rgba(26, 13, 46, 0.5);
+        }
+    }
+
+    .reset-zoom-btn {
+        background: linear-gradient(135deg, $dark-primary-purple 0%, $dark-secondary-pink 100%);
+        box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+
+        &:hover {
+            background: linear-gradient(135deg, $dark-secondary-pink 0%, $soft-pink 100%);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+        }
+    }
+
+    .destination-card {
+        border-color: $dark-primary-purple;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+        &:hover {
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
+        }
+
+        h3 { color: $dark-primary-purple; }
+    }
+
+    #destination-info {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+}

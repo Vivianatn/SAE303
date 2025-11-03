@@ -1,0 +1,264 @@
+// scss/_header.scss
+header {
+    background: linear-gradient(135deg, $light-purple 0%, $primary-purple 100%);
+    color: white;
+    // ✅ CORRECTION 1 : Réduction du padding du bas qui laissait l'espace pour la courbe (était 8rem)
+    padding: 1.5rem 3rem; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    position: relative;
+    z-index: 10; 
+    box-shadow: 0 4px 20px rgba(123, 43, 224, 0.3);
+
+    // /* --- COURBE BLANCHE (Mode Clair) --- */
+    
+    .branding, nav {
+        z-index: 20;
+    }
+
+    /* --- LOGO ET SOUS-TITRE --- */
+    .branding {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+
+        img {
+            width: 120px;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+
+            &:hover {
+                transform: scale(1.05);
+            }
+        }
+
+        p {
+            font-family: $font-primary;
+            font-size: 0.9rem;
+            margin: 0;
+            color: $text-color; 
+        }
+    }
+
+    /* --- BOUTON BURGER --- */
+    .menu-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        z-index: 100;
+        display: none;
+        min-width: 44px;
+        min-height: 44px;
+
+        .burger-icon {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            position: relative;
+            transition: background-color 0.3s;
+            
+            &::before, &::after {
+                content: '';
+                display: block;
+                width: 25px;
+                height: 3px;
+                background-color: white;
+                position: absolute;
+                transition: transform 0.3s;
+            }
+            &::before { top: -8px; }
+            &::after { top: 8px; }
+        }
+        
+        &.is-active .burger-icon {
+            background-color: transparent;
+            &::before { transform: translateY(8px) rotate(45deg); }
+            &::after { transform: translateY(-8px) rotate(-45deg); }
+        }
+    }
+
+    /* --- BOUTON THÈME CERCLE --- */
+    .theme-toggle {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        cursor: pointer;
+        margin-left: 1rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+        .theme-icon {
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        &:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.2) 100%);
+            border-color: rgba(255,255,255,0.5);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        &:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+    }
+
+    /* --- NAVIGATION --- */
+    nav {
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul li a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: $radius;
+            transition: background 0.3s, color 0.3s;
+            white-space: nowrap;
+        }
+    }
+
+    /* --- DESKTOP --- */
+    @media (min-width: 901px) {
+        nav {
+            display: flex; 
+            margin-left: auto; 
+            flex-grow: 1; 
+            justify-content: flex-end; 
+
+            ul {
+                display: flex;
+                flex-direction: row; 
+                gap: 1.5rem; 
+            }
+
+            ul li a {
+                color: white;
+                font-size: 0.95rem;
+            }
+            ul li a:hover {
+                background: linear-gradient(135deg, $secondary-pink 0%, $soft-pink 100%);
+                color: white;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(230, 37, 196, 0.3);
+            }
+        }
+
+        .menu-toggle { display: none; }
+
+        .branding img {
+            width: 140px;
+        }
+    }
+
+    /* --- MOBILE --- */
+    @media (max-width: 900px) { 
+        // ✅ CORRECTION 2 : Réduction du padding du bas (était 8rem)
+        padding: 1rem 1.5rem; 
+        flex-wrap: wrap;
+
+        // ✅ CORRECTION 3 : Réalignement des boutons
+        .branding {
+            margin-right: auto; /* Pousse les boutons à droite */
+        }
+        
+        .theme-toggle {
+            display: inline-flex;
+            order: 1; 
+        }
+        
+        .menu-toggle { 
+            display: block; 
+            order: 2; 
+            margin-left: 0.5rem; 
+        }
+
+        nav {
+            display: none;
+            position: absolute;
+            top: 100%; 
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, $primary-purple 0%, darken($primary-purple, 10%) 100%);
+            box-shadow: 0 4px 20px rgba(123, 43, 224, 0.3);
+        }
+        nav.is-active { display: block; }
+
+        nav ul {
+            flex-direction: column;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        nav ul li a { 
+            color: white;
+            display: block;
+            padding: 0.6rem 0;
+        }
+        nav ul li a:hover {
+            background: linear-gradient(135deg, $secondary-pink 0%, $soft-pink 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .branding img {
+            width: 100px;
+        }
+    }
+}
+
+// Variantes sombres du header
+body.theme-dark {
+    header {
+        background: linear-gradient(135deg, darken($primary-purple, 20%) 0%, darken($primary-purple, 30%) 100%);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+        .branding p { color: $dark-light-text-color; }
+        
+        nav ul li a:hover { 
+            background: linear-gradient(135deg, $dark-secondary-pink 0%, $soft-pink 100%);
+            color: white; 
+        }
+
+        @media (max-width: 900px) {
+            nav { 
+                background: linear-gradient(135deg, darken($primary-purple, 25%) 0%, darken($primary-purple, 35%) 100%);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            }
+            nav ul li a:hover { 
+                background: linear-gradient(135deg, $dark-secondary-pink 0%, $soft-pink 100%);
+            }
+        }
+
+        .theme-toggle {
+            background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.25) 100%);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+            .theme-icon {
+                color: #fff;
+            }
+
+            &:hover {
+                background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.35) 100%);
+                border-color: rgba(255,255,255,0.4);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            }
+        }
+    }
+}

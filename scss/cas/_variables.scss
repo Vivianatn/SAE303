@@ -1,0 +1,33 @@
+// _variables.scss
+
+// Nouvelle palette de couleurs vibrantes
+$primary-purple: #7B2BE0;     // Violet principal (Titres, Liens)
+$secondary-pink: #E625C4;     // Rose vif (Accent, survol)
+$accent-purple: #B62BE0;      // Violet accent (Bordures, highlights)
+$light-purple: #8478E3;       // Violet clair (Fond header, cartes)
+$soft-pink: #E3748D;          // Rose doux (Boutons, éléments UI)
+$lavender: #CB74E5;           // Lavande (Textes secondaires)
+
+// Couleurs de base
+$background-color: #ffffff;   // Fond principal blanc
+$text-color: #2d1b69;         // Texte principal (violet foncé)
+$light-text-color: #6b46c1;   // Texte secondaire (violet moyen)
+$surface-color: #f8fafc;      // Surfaces (cartes, encarts)
+
+// Polices
+$font-primary: 'Inter', sans-serif; 
+$font-secondary: 'Playfair Display', serif; 
+
+// Tailles
+$spacing-unit: 1rem;
+$radius: 0.5rem;
+$shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+// --- Thème sombre ---
+$dark-background-color: #0f0a1a;    // Fond principal très sombre
+$dark-surface-color: #1a0d2e;       // Surfaces sombres (cartes, encarts)
+$dark-text-color: #e2e8f0;          // Texte principal en sombre
+$dark-light-text-color: #a78bfa;    // Texte secondaire en sombre
+$dark-primary-purple: #a855f7;      // Violet plus clair pour le sombre
+$dark-secondary-pink: #f472b6;      // Rose plus clair pour le sombre
+$dark-border-color: #374151;        // Bordures discrètes en sombre

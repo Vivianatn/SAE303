@@ -1,0 +1,401 @@
+#comparateur {
+    padding: 2rem 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(123, 43, 224, 0.05) 0%, rgba(132, 120, 227, 0.1) 100%);
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    h1 {
+        color: $primary-purple;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, $primary-purple 0%, $secondary-pink 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .intro {
+        text-align: center;
+        color: $text-color;
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+
+    .comparator-content {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    .comparator-info {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: $radius * 2;
+        padding: 2.5rem;
+        box-shadow: $shadow;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(123, 43, 224, 0.1);
+
+        h2 {
+            color: $primary-purple;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        p {
+            color: $text-color;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(132, 120, 227, 0.05) 100%);
+            border-radius: $radius;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(123, 43, 224, 0.1);
+            transition: all 0.3s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(123, 43, 224, 0.15);
+                border-color: rgba(123, 43, 224, 0.2);
+            }
+
+            .icon {
+                font-size: 2rem;
+                display: block;
+                margin-bottom: 1rem;
+            }
+
+            h3 {
+                color: $primary-purple;
+                font-size: 1.1rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+            }
+
+            p {
+                color: $text-color;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0;
+            }
+        }
+    }
+
+    .co2-visualization {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: $radius * 2;
+        padding: 2.5rem;
+        box-shadow: $shadow;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(123, 43, 224, 0.1);
+        transition: all 0.3s ease;
+
+        &:hover {
+            box-shadow: 0 10px 30px rgba(123, 43, 224, 0.15);
+            border-color: rgba(123, 43, 224, 0.2);
+        }
+
+        .visualization-header {
+            margin-bottom: 2rem;
+
+            h3 {
+                color: $primary-purple;
+                font-size: 1.5rem;
+                font-weight: 600;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            p {
+                color: $text-color;
+                font-size: 1rem;
+                line-height: 1.6;
+                margin: 0;
+            }
+        }
+
+        .impact-co2-container {
+            width: 100%;
+            min-height: 400px;
+            border-radius: $radius;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(123, 43, 224, 0.1);
+            background: white;
+        }
+    }
+
+    .comparator-actions {
+        background: linear-gradient(135deg, rgba(123, 43, 224, 0.1) 0%, rgba(132, 120, 227, 0.05) 100%);
+        border-radius: $radius * 2;
+        padding: 2.5rem;
+        border: 2px solid rgba(123, 43, 224, 0.1);
+        box-shadow: $shadow;
+
+        h3 {
+            color: $primary-purple;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: $radius;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(123, 43, 224, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, $primary-purple 0%, $secondary-pink 100%);
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(123, 43, 224, 0.15);
+                border-color: rgba(123, 43, 224, 0.2);
+
+                &::before {
+                    transform: scaleX(1);
+                }
+            }
+
+            .tip-icon {
+                font-size: 2.5rem;
+                display: block;
+                margin-bottom: 1rem;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, $secondary-pink 0%, $soft-pink 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-left: auto;
+                margin-right: auto;
+                box-shadow: 0 4px 15px rgba(230, 37, 196, 0.3);
+                transition: all 0.3s ease;
+            }
+
+            &:hover .tip-icon {
+                transform: scale(1.1) rotate(5deg);
+                box-shadow: 0 6px 20px rgba(230, 37, 196, 0.4);
+            }
+
+            h4 {
+                color: $primary-purple;
+                font-size: 1.2rem;
+                font-weight: 600;
+                margin-bottom: 0.8rem;
+            }
+
+            p {
+                color: $text-color;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0;
+            }
+        }
+    }
+
+    // Responsive
+    @media (max-width: 768px) {
+        padding: 1rem 0;
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        .intro {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .comparator-content {
+            gap: 2rem;
+        }
+
+        .comparator-info,
+        .co2-visualization,
+        .comparator-actions {
+            padding: 1.5rem;
+
+            h2, h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        .info-cards,
+        .tips-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .tip-card {
+            .tip-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+        }
+    }
+}
+
+// Thème sombre
+body.theme-dark {
+    #comparateur {
+        background: linear-gradient(135deg, rgba(15, 10, 26, 0.95) 0%, rgba(26, 13, 46, 0.9) 100%);
+
+        h1 {
+            color: $lavender;
+        }
+
+        .intro {
+            color: $dark-light-text-color;
+        }
+
+        .comparator-info {
+            background: rgba(20, 20, 20, 0.95);
+            border-color: rgba(123, 43, 224, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+            h2 {
+                color: $lavender;
+                text-shadow: 0 2px 4px rgba(123, 43, 224, 0.3);
+            }
+
+            p {
+                color: $dark-light-text-color;
+            }
+
+            .info-card {
+                background: linear-gradient(135deg, rgba(30, 30, 30, 0.8) 0%, rgba(123, 43, 224, 0.05) 100%);
+                border-color: rgba(123, 43, 224, 0.2);
+
+                &:hover {
+                    border-color: rgba(123, 43, 224, 0.4);
+                    box-shadow: 0 10px 30px rgba(123, 43, 224, 0.2);
+                }
+
+                h3 {
+                    color: $lavender;
+                }
+
+                p {
+                    color: $dark-light-text-color;
+                }
+            }
+        }
+
+        .co2-visualization {
+            background: rgba(20, 20, 20, 0.95);
+            border-color: rgba(123, 43, 224, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+            &:hover {
+                border-color: rgba(123, 43, 224, 0.4);
+                box-shadow: 0 12px 40px rgba(123, 43, 224, 0.2);
+            }
+
+            .visualization-header {
+                h3 {
+                    color: $lavender;
+                    text-shadow: 0 2px 4px rgba(123, 43, 224, 0.3);
+                }
+
+                p {
+                    color: $dark-light-text-color;
+                }
+            }
+
+            .impact-co2-container {
+                background: #1a1a1a;
+                box-shadow: 0 4px 15px rgba(123, 43, 224, 0.2);
+            }
+        }
+
+        .comparator-actions {
+            background: linear-gradient(135deg, rgba(123, 43, 224, 0.2) 0%, rgba(132, 120, 227, 0.15) 100%);
+            border-color: rgba(123, 43, 224, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+            h3 {
+                color: $lavender;
+            }
+
+            .tip-card {
+                background: rgba(30, 30, 30, 0.8);
+                border-color: rgba(123, 43, 224, 0.2);
+
+                &:hover {
+                    border-color: rgba(123, 43, 224, 0.4);
+                    box-shadow: 0 10px 30px rgba(123, 43, 224, 0.2);
+                }
+
+                .tip-icon {
+                    background: linear-gradient(135deg, $secondary-pink 0%, $lavender 100%);
+                    box-shadow: 0 4px 15px rgba(230, 37, 196, 0.4);
+                }
+
+                &:hover .tip-icon {
+                    box-shadow: 0 6px 20px rgba(230, 37, 196, 0.5);
+                }
+
+                h4 {
+                    color: $lavender;
+                }
+
+                p {
+                    color: $dark-light-text-color;
+                }
+            }
+        }
+    }
+}
